@@ -12,7 +12,12 @@ export default function HomeScreen({ navigation }) {
   return (
     <View style={styles.container}>
       <Text style={styles.text}>Bem-vindo, Dudu! 🏠</Text>
-      <Button title="Sair" onPress={handleLogout} />
+      <View style={styles.buttons}>
+        <Button title="📇 Gerenciar Contatos" onPress={() => navigation.navigate("Contacts")} />
+      </View>
+      <View style={styles.buttons}>
+        <Button title="Sair" color="red" onPress={handleLogout} />
+      </View>
     </View>
   );
 }
@@ -20,4 +25,5 @@ export default function HomeScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: "center", justifyContent: "center" },
   text: { fontSize: 22, marginBottom: 20 },
+  buttons: { marginVertical: 8, width: 200 }
 });
